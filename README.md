@@ -1,38 +1,45 @@
 # RipCurr
 
-So sánh **YOLOv8n-Seg / YOLO11n-Seg / YOLO26n-Seg** trên [RipVIS](https://ripvis.github.io/) (CVPR 2025) — phân đoạn dòng rip, hướng tới chạy trên CPU và NPU biên.
+So sánh **YOLOv8n-Seg / YOLO11n-Seg / YOLO26n-Seg** trên RipVIS (CVPR 2025) — phân đoạn dòng rip, hướng tới chạy trên CPU và NPU biên.
 
 YOLO26n-Seg **NMS-free**: chính xác hơn và nhanh hơn hai baseline khi huấn luyện cùng điều kiện.
 
 ## Thiết bị
 
-| Vai trò | Phần cứng |
-|---|---|
-| Huấn luyện | GPU NVIDIA |
-| Benchmark CPU | AMD Ryzen 9 9950X (ONNX Runtime, FP32, 640×640) |
-| Biên | Raspberry Pi 5 (CPU ARM) |
-| NPU | Raspberry Pi 5 + Hailo-8 AI Kit (INT8) |
 
-## Độ chính xác (RipVIS, conf=0.25)
+| Vai trò         | Phần cứng                                                                  |
+| --------------- | -------------------------------------------------------------------------- |
+| Máy workstation | Ubuntu 24.04 · AMD Ryzen 9 9950X (16 nhân) · 32 GB RAM · RTX 5060 Ti 16 GB |
+| Huấn luyện      | RTX 5060 Ti                                                                |
+| Benchmark CPU   | Ryzen 9 9950X (ONNX Runtime, FP32, 640×640)                                |
+| Biên            | Raspberry Pi 5 (CPU ARM)                                                   |
+| NPU             | Raspberry Pi 5 + Hailo-8 AI Kit (INT8)                                     |
 
-| Model | Precision | Recall | F2 | AP@50 |
-|---|---:|---:|---:|---:|
-| YOLOv8n-Seg | 0.572 | 0.512 | 0.523 | 0.450 |
-| YOLO11n-Seg | 0.652 | 0.466 | 0.495 | 0.434 |
-| **YOLO26n-Seg** | **0.671** | **0.531** | **0.554** | **0.480** |
+
+## Độ chính xác (RipVIS)
+
+
+| Model           | Precision | Recall    | F2        | AP@50     |
+| --------------- | --------- | --------- | --------- | --------- |
+| YOLOv8n-Seg     | 0.572     | 0.512     | 0.523     | 0.450     |
+| YOLO11n-Seg     | 0.652     | 0.466     | 0.495     | 0.434     |
+| **YOLO26n-Seg** | **0.728** | **0.531** | **0.554** | **0.480** |
+
 
 ## Hiệu năng
 
-| Model | Desktop CPU | RPi5 CPU | RPi5 + Hailo-8 |
-|---|---|---|---|
-| YOLOv8n-Seg | 60.7 ms / 16.5 FPS | 328 ms / 3.0 FPS | **5.1 ms / 196 FPS** |
-| YOLO11n-Seg | 61.5 ms / 16.3 FPS | 327 ms / 3.1 FPS | 8.7 ms / 115 FPS |
-| **YOLO26n-Seg** | **27.6 ms / 36.3 FPS** | **195 ms / 5.1 FPS** | 10.1 ms / 99 FPS |
+Cùng ảnh 640×640. **CPU** đo cả pipeline (inference + NMS). **Hailo-8** chỉ chạy backbone+neck INT8 — không có NMS trên chip.
 
-- **CPU-only** → YOLO26n-Seg (bỏ NMS, nhanh ~2.2× trên desktop, ~1.7× trên Pi 5).
-- **Có Hailo-8** → YOLOv8n-Seg (196 FPS). Cả ba model đều ≥ 99 FPS.
 
-Biểu đồ: `benchmarks/accuracy_comparison.png`, `benchmarks/inference_comparison.png`.
+| Model           | Ryzen 9 9950X          | Raspberry Pi 5       | Pi 5 + Hailo-8       |
+| --------------- | ---------------------- | -------------------- | -------------------- |
+| YOLOv8n-Seg     | 60.7 ms (16.5 FPS)     | 328 ms (3.0 FPS)     | **5.1 ms (196 FPS)** |
+| YOLO11n-Seg     | 61.5 ms (16.3 FPS)     | 327 ms (3.1 FPS)     | 8.7 ms (115 FPS)     |
+| **YOLO26n-Seg** | **27.6 ms (36.3 FPS)** | **195 ms (5.1 FPS)** | 10.1 ms (99 FPS)     |
+
+
+- **CPU:** YOLO26 nhanh gấp ~2× vì không NMS (v8/v11 mất thêm ~25 ms trên Ryzen, ~123 ms trên Pi 5).
+- **Hailo-8:** thứ tự đảo — YOLOv8 nhẹ nhất (HEF 3.8 MB) nên NPU nhanh nhất. Cả ba đều ≥ 99 FPS.
 
 ## Chạy
 
@@ -79,4 +86,3 @@ python scripts/benchmark_inference.py \
     --output benchmarks/inference_comparison.csv
 ```
 
-Notebook: `notebooks/training_analysis.ipynb`. Dataset RipVIS: **CC BY-NC 4.0**.

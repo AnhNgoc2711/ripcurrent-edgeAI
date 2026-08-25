@@ -1,0 +1,39 @@
+# ============================================================
+# Phase C-1 — Mask Loss Rebalancing
+# ============================================================
+# Ablation: chỉ đổi loss weights, không thay đổi gì khác.
+# Câu hỏi: mask loss rebalancing có cải thiện mAP50(M) không?
+#
+# Vấn đề mặc định: box=7.5, rle=1.0 → model ưu tiên box,
+# không tối ưu mask. Với bài toán segmentation, mask mới là
+# metric chính → rebalance để rle > box.
+#
+# box=3.0, rle=3.75 → ratio mask:box = 1.25:1
+# (tham số rle đặc thù của YOLO26n — v8/v11 không có)
+#
+# Xuất phát: A-3 best.pt (yolo26n_seg_baseline)
+#
+# Cách chạy:
+#   python -m src.training.train \
+#       --config configs/train/yolo26n_seg_ft_c1.yaml \
+#       --model  experiments/<date>_yolo26n_seg_baseline/weights/best.pt
+# ============================================================
+
+name: yolo26n_seg_ft_c1
+
+# --- Loss rebalancing ---
+box: 7.5      
+rle: 3.0     # tăng từ 1.0 (mặc định) — YOLO26n specific
+
+# --- Schedule ---
+epochs:   30
+patience: 0
+cos_lr:   true
+
+# --- LR: fine-tune từ A-3 ---
+lr0:  0.0005
+lrf:  0.01
+
+# --- Augmentation ---
+mosaic:      0.5
+copy_paste:  0.05

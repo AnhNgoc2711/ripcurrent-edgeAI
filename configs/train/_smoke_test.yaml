@@ -1,0 +1,20 @@
+# Pipeline smoke-test override — merge LAST on top of any model config.
+#
+# Runs 3 epochs on 5 % of the training data in ~1–2 min (GPU) or ~10 min (CPU).
+# Use to verify the full train → predict → eval → export pipeline before
+# committing to a full 100-epoch run.
+#
+# Usage:
+#   python -m src.training.train \
+#       --config       configs/train/yolov8n_seg_baseline.yaml \
+#       --extra-config configs/train/_smoke_test.yaml
+#
+# After smoke-test completes, run predict.py on the saved experiment to confirm
+# the full inference + eval pipeline works end-to-end.
+
+epochs:       3
+batch:        4
+workers:      12        # avoid Windows spawn issues for quick sanity checks
+patience:     999      # never early-stop during a smoke test
+close_mosaic: 0        # avoid close_mosaic > epochs warning
+fraction:     0.05     # use ~5 % of training data (~20 images) for speed

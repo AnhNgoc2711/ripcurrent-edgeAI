@@ -1,0 +1,57 @@
+# ============================================================
+# Fair-comparison base config — shared by ALL 3 baselines
+# Model-specific configs override only 'model' and 'name'.
+# ============================================================
+
+task: segment
+
+# --- Image / batch ---
+imgsz: 640
+batch: 16          # reduce to 8 (same for all 3) if OOM
+
+# --- Training schedule ---
+epochs:   150     
+patience: 50        
+save: true
+pretrained: true
+verbose: true
+
+# --- Optimizer ---
+optimizer: SGD
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+cos_lr: true       # cosine decay: ổn định hơn linear, ít oscillation cuối training
+
+# --- LR warmup ---
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# --- Reproducibility ---
+seed: 42
+deterministic: true
+
+# --- Device ---
+device: 0
+workers: 12
+
+# --- Augmentation (identical across all baselines) ---
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+bgr: 0.0
+mosaic: 1.0
+mixup: 0.0
+copy_paste: 0.1
+auto_augment: randaugment
+erasing: 0.4
+close_mosaic: 10

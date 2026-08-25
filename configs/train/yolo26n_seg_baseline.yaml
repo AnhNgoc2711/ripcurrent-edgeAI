@@ -1,0 +1,7 @@
+# Phase A — Baseline 3
+# YOLO26n-Seg trained from COCO pretrained weights on RipVIS
+# Uses custom weight from ripcurr_vb (not on Ultralytics hub).
+# Path is relative to the project root (ripcurr/).
+
+model: yolo26n-seg.pt
+name: yolo26n_seg_baseline

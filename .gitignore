@@ -1,0 +1,71 @@
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ── Virtual environments ─────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# ── Jupyter ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── IDE / editor / local agent ───────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.claude/
+*.code-workspace
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ── Dataset RipVIS (CC BY-NC 4.0 — không redistribute; ~30 GB) ──────────────
+data/*
+!data/.gitkeep
+*.zip
+
+# ── Training runs: checkpoint, log, prediction JSON ──────────────────────────
+experiments/*
+!experiments/.gitkeep
+runs/
+wandb/
+ultralytics/
+
+# ── Model weights & exported binaries ────────────────────────────────────────
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.hef
+*.har
+*.tflite
+*.dlc
+*.engine
+
+# ── Logs / temp ──────────────────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+_pdf_extract.txt
+scripts/Untitled

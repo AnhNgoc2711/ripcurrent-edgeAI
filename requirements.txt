@@ -1,0 +1,26 @@
+# ── Core training ────────────────────────────────────────────────────────────
+# YOLO11 and YOLO26 require ultralytics >= 8.3
+ultralytics>=8.3.0
+torch>=2.1.0
+torchvision>=0.16.0
+
+# ── Evaluation (official RipVIS metrics) ─────────────────────────────────────
+# Windows: if pycocotools fails, use: pip install pycocotools-windows
+pycocotools>=2.0.7
+opencv-python>=4.9.0
+
+# ── ONNX export & CPU benchmark ──────────────────────────────────────────────
+onnx>=1.15.0
+onnxsim>=0.4.35
+onnxruntime>=1.18.0
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+pyyaml>=6.0.0
+numpy>=1.26.0
+
+# ── Notebook & visualisation ─────────────────────────────────────────────────
+jupyter>=1.0.0
+notebook>=7.0.0
+pandas>=2.1.0
+matplotlib>=3.8.0
+ipykernel>=6.0.0

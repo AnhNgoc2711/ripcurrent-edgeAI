@@ -1,0 +1,40 @@
+# ============================================================
+# Phase C-3 — Mask Loss + Unfreeze All (Best Effort)
+# ============================================================
+# Tiếp nối C-2: unfreeze toàn bộ, fine-tune với LR cực thấp.
+# Backbone được tinh chỉnh nhẹ theo domain rip current.
+# Câu hỏi: unfreeze backbone tiếp có cải thiện thêm không?
+#
+# Pipeline đầy đủ:
+#   A-3 → C-2 (freeze + mask loss) → C-3 (unfreeze + mask loss)
+# Loss landscape nhất quán xuyên suốt: box=3.0, rle=3.75
+#
+# Xuất phát: C-2 best.pt (yolo26n_seg_ft_c2)
+#
+# Cách chạy:
+#   python -m src.training.train \
+#       --config configs/train/yolo26n_seg_ft_c3.yaml \
+#       --model  experiments/<date>_yolo26n_seg_ft_c2/weights/best.pt
+# ============================================================
+
+name: yolo26n_seg_ft_c3
+
+# --- Unfreeze hoàn toàn ---
+freeze: 0
+
+# --- Loss rebalancing (giống C-1 và C-2) ---
+box: 7.5      
+rle: 3.0 
+
+# --- Schedule ---
+epochs:   30
+patience: 0
+cos_lr:   true
+
+# --- LR cực thấp: backbone gần converge, chỉ tinh chỉnh nhẹ ---
+lr0:  0.0001    # 10x thấp hơn C-2
+lrf:  0.01
+
+# --- Augmentation giảm nhẹ ---
+mosaic:      0.3
+copy_paste:  0.02

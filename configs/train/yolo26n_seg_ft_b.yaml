@@ -1,0 +1,38 @@
+# ============================================================
+# Phase B — Mask Loss Rebalancing từ đầu (Full Training)
+# ============================================================
+# Train lại YOLO26n từ COCO pretrained với mask loss mới ngay
+# từ epoch 1 — không bị confound bởi fine-tuning dynamics.
+#
+# Vấn đề của C-1 (fine-tune từ A-3): A-3 đã converge với
+# box=7.5, rle=1.0 → backbone features bị lệch về box.
+# Đổi loss weights muộn với LR nhỏ → diverge sau 6 epoch.
+#
+# Giải pháp: train lại từ COCO pretrained với đúng loss ngay
+# từ đầu → backbone học features tối ưu cho mask prediction.
+#
+# So sánh trực tiếp:
+#   A-3 (default loss) vs B (mask loss từ đầu)
+#   → impact thuần của loss rebalancing, không confound.
+#
+# Cách chạy:
+#   python -m src.training.train \
+#       --config configs/train/yolo26n_seg_ft_b.yaml
+# (không cần --model, dùng COCO pretrained yolo26n-seg.pt)
+# ============================================================
+
+model: yolo26n-seg.pt
+name:  yolo26n_seg_ft_b
+
+# --- Training schedule (override _base_fair.yaml) ---
+epochs:  30
+patience: 0
+
+# --- Loss rebalancing (YOLO26n specific) ---
+# Default: box=7.5, rle=1.0  →  model ưu tiên box 7.5× hơn mask
+# Mới:     box=3.0, rle=3.75 →  mask được ưu tiên (ratio 1.25:1)
+box: 7.5
+rle: 3.0
+
+# Mọi hyperparameter khác (lr, augmentation...) kế thừa từ
+# _base_fair.yaml để giữ fair comparison với A-3.

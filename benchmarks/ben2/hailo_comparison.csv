@@ -1,0 +1,4 @@
+model,size_mb,latency_ms,fps,latency_jitter_ms
+yolov8n_seg_baseline_hailo,3.84,5.1,196.04,0.57
+yolo11n_seg_baseline_hailo,6.6,8.71,114.81,0.11
+yolo26n_seg_hailo,7.51,10.1,98.99,0.22

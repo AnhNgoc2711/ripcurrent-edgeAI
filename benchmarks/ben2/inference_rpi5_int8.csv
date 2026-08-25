@@ -1,0 +1,4 @@
+model,nms_free,params,gflops,size_mb,latency_ms,fps,latency_jitter_ms,raw_latency_ms,nms_latency_ms
+yolov8n_seg_baseline_640_int8,False,3263811,11.3,3.69,334.12,2.99,43.49,209.62,124.5
+yolo11n_seg_baseline_640_int8,False,2842803,9.6,3.35,343.0,2.92,43.66,217.42,125.58
+yolo26n_seg_baseline_640_int8,True,3053055,9.0,3.28,219.17,4.56,52.0,219.17,0.0

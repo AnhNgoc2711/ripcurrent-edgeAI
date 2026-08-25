@@ -1,0 +1,6 @@
+# Phase A — Baseline 2
+# YOLO11n-Seg trained from COCO pretrained weights on RipVIS
+# Ultralytics downloads yolo11n-seg.pt automatically if not present.
+
+model: yolo11n-seg.pt
+name: yolo11n_seg_baseline

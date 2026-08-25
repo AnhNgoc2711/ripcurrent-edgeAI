@@ -1,0 +1,6 @@
+# Phase A — Baseline 1
+# YOLOv8n-Seg trained from COCO pretrained weights on RipVIS
+# Ultralytics downloads yolov8n-seg.pt automatically if not present.
+
+model: yolov8n-seg.pt
+name: yolov8n_seg_baseline

@@ -1,0 +1,42 @@
+# ============================================================
+# Phase C-2 — Mask Loss + Freeze Backbone
+# ============================================================
+# Thêm freeze backbone vào C-1: chỉ train neck + head với
+# mask loss mới. Backbone giữ nguyên feature từ COCO.
+# Câu hỏi: freeze backbone có giúp head học rip current tốt hơn?
+#
+# Kiến trúc YOLO26n-Seg (đã xác nhận):
+#   Layer  0–10: Backbone (Conv x4, C3k2 x4, SPPF, C2PSA)
+#   Layer 11+:   Neck + Head (Upsample, Concat, C3k2, Segment26)
+#   -> freeze=11 đóng băng đúng toàn bộ backbone.
+#
+# Xuất phát: A-3 best.pt (yolo26n_seg_baseline)
+# Tiếp theo:  C-3 (unfreeze từ C-2 best.pt)
+#
+# Cách chạy:
+#   python -m src.training.train \
+#       --config configs/train/yolo26n_seg_ft_c2.yaml \
+#       --model  experiments/<date>_yolo26n_seg_baseline/weights/best.pt
+# ============================================================
+
+name: yolo26n_seg_ft_c2
+
+# --- Freeze backbone ---
+freeze: 11    # layer 0–10 = backbone; neck+head (11–23) được train
+
+# --- Loss rebalancing (giống C-1) ---
+box: 7.5      
+rle: 3.0 
+
+# --- Schedule ---
+epochs:   30
+patience: 0
+cos_lr:   true
+
+# --- LR: cao hơn C-1 vì head cần khởi động với loss mới ---
+lr0:  0.001
+lrf:  0.01
+
+# --- Augmentation ---
+mosaic:      0.5
+copy_paste:  0.05

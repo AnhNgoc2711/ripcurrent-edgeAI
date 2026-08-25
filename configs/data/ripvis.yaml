@@ -1,0 +1,13 @@
+# RipVIS v1.8.4 — dataset config for Ultralytics YOLO
+# path is resolved relative to this file's location (configs/data/)
+# → resolves to ripcurr/data/ripvis
+# Ultralytics auto-maps: <split>/images/ ↔ <split>/labels/
+
+# Resolved to absolute path at train time → <project_root>/data/ripvis
+path: data/ripvis
+train: train/images
+val: val/images
+
+nc: 1
+names:
+  0: rip_currents
